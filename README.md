@@ -3,6 +3,10 @@
 Website for CS120 - Introduction to AI Safety (Autumn 2026).
 Served via GitHub Pages: https://stanford-cs120.github.io/fall2026/
 
+Rebuild the [course reader](reader/an-introduction-to-ai-safety.pdf) with
+`python3 reader/build.py --site`. See the [reader build instructions](reader/README.md)
+for dependencies and the standalone TeX export.
+
 # Citation
 
 If you use the materials or repository here is citation information:
