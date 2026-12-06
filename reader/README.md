@@ -1,4 +1,6 @@
-# Build An Introduction to AI Safety
+# Build AI Safety: How Would We Know?
+
+*Optimization, Evidence, and Assurance*
 
 From the course repository root:
 

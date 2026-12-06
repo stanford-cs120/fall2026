@@ -13,7 +13,8 @@ import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 NOTES = ROOT / "lectures" / "notes"
-TITLE = "An Introduction to AI Safety"
+TITLE = "AI Safety: How Would We Know?"
+SUBTITLE = "Optimization, Evidence, and Assurance"
 PDF_NAME = "an-introduction-to-ai-safety.pdf"
 SITE_PDF = ROOT / "reader" / PDF_NAME
 # Fix generated metadata to the course year, independent of build date or checkout.
@@ -136,7 +137,7 @@ def assemble(stage):
             if original.name not in EMBED:
                 label = re.search(r'\balt="([^"]*)"', tag)
                 description = label.group(1) if label and label.group(1) else "Course figure"
-                return f'<em>{description} (linked only; see the <a href="{SITE}{note_id}.html">online note</a>).</em>'
+                return f'<em>{description} (linked only; see the <a href="{SITE}{note_id}.html">online source</a>).</em>'
             dest = figures / original.name
             if original.suffix == ".svg":
                 dest = dest.with_suffix(".pdf")
@@ -171,7 +172,7 @@ def build(out):
                   "--standalone", "--toc", "--toc-depth=1", "--top-level-division=part",
                   "-V", "documentclass=book", "-V", "classoption=oneside",
                   "-V", "geometry=letterpaper,margin=1in", "-V", "fontsize=11pt",
-                  "-M", f"title={TITLE}",
+                  "-M", f"title={TITLE}", "-M", f"subtitle={SUBTITLE}",
                   "-M", "author=Zachary Robertson", "-M", "date=Autumn 2026",
                   cwd=stage, input=body)
         # Long display equations retain their content and only shrink when necessary.

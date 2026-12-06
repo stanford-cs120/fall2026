@@ -1,6 +1,6 @@
 # Reader release checks
 
-**An Introduction to AI Safety** credits Zachary Robertson per the course
+**AI Safety: How Would We Know?** (*Optimization, Evidence, and Assurance*) credits Zachary Robertson per the course
 repository citation and dates the notes Autumn 2026. Confirm author list,
 acknowledgments and affiliation presentation before opening a public PR.
 The draft claims no institutional imprint. Existing source credits are retained.
