@@ -74,8 +74,9 @@ G.initializeLecture = function() {
 }
 
 G.prose = function() {
-  // Don't display proses in full screen
-  if (sfig_.getDisplayMode() == sfig_.DISPLAYMODE_FULLSCREEN) return;
+  // Speaker notes belong in 1pp; keep the presentation and six-up handout slide-only.
+  var mode = sfig_.getDisplayMode();
+  if (mode == sfig_.DISPLAYMODE_FULLSCREEN || mode == sfig_.DISPLAYMODE_PRINT6PP) return;
 
   // Don't display empty proses unless printing 1pp (so as to align things)
   if (arguments.length == 0) {
@@ -110,6 +111,7 @@ G.prose = function() {
   // TODO: figure out how to do this without taking up a ton of space when the slide is below
   s = slide(null, s).border.color('white').end.showIndex(false);
   s.recMouseShowHide(false);
+  s.emptySpeakerNote = items.length === 0;  // Preserve interior padding, omit trailing padding in PDFs.
   s.id(getUniqueSlideId(lastId + '-prose'));
   prez.addSlide(s);
 }
@@ -448,64 +450,34 @@ G.expressivenessLadder = function(i, selectDescription) {
   ], i, {select: selectDescription, left: 'Low-level', right: 'High-level'});
 }
 
-// What optimization pressure exploits, by unit of analysis (module table).
-// Module openers call pressureLadder(9, 'Agent policy') for roadmap mode.
-G.pressureLadder = function(i, selectDescription) {
-  return ladderDiagram([
-    {label: 'Model behavior', subs: ['shortcut learning', 'miscalibration']},
-    {label: 'Agent policy', subs: ['reward hacking', 'specification gaming']},
-    {label: 'Interaction process', subs: ['sycophancy', 'feedback-loop amplification']},
-    {label: 'Institutional ecosystem', subs: ['benchmark gaming', 'endogenous evaluation']},
-  ], i, {select: selectDescription, left: 'Model', right: 'Institution'});
-}
+// The overview, individual module openers, and published artwork share the
+// same drawing. Module I frames the sequence; only II–V are panels.
+G.courseProgressionModules = function() { return CourseProgression.modules; }
 
-/*
- * Course progression: Module 1 uses an unhighlighted overview of Modules 2–5.
- * Keep the labels here so slide diagrams and exported note figures agree.
- */
-G.courseProgressionModules = function() {
-  return [
-    {number: 2, unit: 'Model behavior', examples: ['shortcut learning', 'miscalibration']},
-    {number: 3, unit: 'Agent policy', examples: ['reward hacking', 'specification gaming']},
-    {number: 4, unit: 'Interaction process', examples: ['sycophancy', 'feedback-loop amplification']},
-    {number: 5, unit: 'Institutional ecosystem', examples: ['benchmark gaming', 'endogenous evaluation']},
-  ];
+function progressionBlock(active, visible) {
+  var art = CourseProgression.artwork(active, false, visible);
+  return raw(function() {
+    var g = sfig.stringToElem(art.body);
+    // sfig applies outline-only defaults to raw SVG leaves. Preserve their
+    // intended paint (including filled letters) when it lays out the slide.
+    g.querySelectorAll('text, rect, path').forEach(function(el) {
+      el.style.fill = el.getAttribute('fill') || (el.tagName === 'text' ? '#222' : 'none');
+      el.style.stroke = el.getAttribute('stroke') || 'none';
+    });
+    return g;
+  }).recMouseShowHide(false);
 }
-
-// Slide usage: parentCenter(courseProgressionDiagram(3)).
-// Omit currentModule, or pass null or 1, for the overview. No Module 1 panel.
-// Return an ordinary block (not a slide) so the exporter can crop it tightly.
 G.courseProgressionDiagram = function(currentModule) {
-  var modules = courseProgressionModules();
-  if (currentModule != null && currentModule !== 1 &&
-      !modules.some(function(m) { return m.number === currentModule; }))
-    throw new Error('courseProgressionDiagram: expected module 1–5, null, or no argument');
+  return progressionBlock(currentModule);
+}
 
-  var colors = [red, green, blue, purple];
-  var panels = modules.map(function(m, k) {
-    var title = ytable.apply(null, m.unit.split(' ').map(function(word) {
-      return nowrapText(colors[k](bold(word))).fontSize(24);
-    })).center().ymargin(1);
-    var examples = ytable.apply(null, m.examples.map(function(example) {
-      return nowrapText(example).fontSize(16);
-    })).center().ymargin(7);
-    var contents = ytable(
-      nowrapText('Module ' + m.number).fontSize(18),
-      title,
-      examples,
-    ).center().ymargin(14);
-    // Reserve identical geometry in every state. Only the selected panel's
-    // outline is visible; its weight distinguishes selection without color.
-    return frame(contents).padding(12).bg
-      .width(218).height(196).fillColor('white')
-      .strokeWidth(4).strokeColor(currentModule === m.number ? 'black' : 'white').end;
-  });
-
-  return ytable(
-    xtable.apply(null, panels).center().xmargin(18),
-    rightArrow(900).strokeWidth(3),
-    nowrapText('Course sequence, not a hierarchy').fontSize(16),
-  ).center().ymargin(12).recMouseShowHide(false);
+// Preserve the ladder's optional progressive reveal and unit selection. The
+// unrelated expressiveness ladder retains its own low/high labels and arrow.
+G.pressureLadder = function(i, selectDescription) {
+  var m = courseProgressionModules().find(function(m) { return selectDescription && m.unit.match(selectDescription); });
+  var n = courseProgressionModules().length;
+  function step(count) { return progressionBlock(m && m.number, count); }
+  return parentCenter(i > 0 && i <= n ? stagger(step(i - 1), step(i)) : step(i <= 0 ? 0 : n));
 }
 
 // Food-ordering control structure for note 4 and lecture 4.

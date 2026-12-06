@@ -104,9 +104,13 @@
   </header>
 
   <div class="container sec" id="course">
-    <img src="images/course_modules.png"
-      alt="Conceptual progression from model behavior to agent policy, interaction processes, and institutional ecosystems, with example AI safety failure modes."
-      style="display:block; width:100%; max-width:900px; height:auto; margin:0 auto 20px auto;">
+    <figure class="course-progression">
+      <picture>
+        <source media="(max-width: 740px)" srcset="images/course_modules-narrow.svg">
+        <img src="images/course_modules.png" alt="Expanding the object of assurance: Model to Institution. Module II — Model behavior: shortcut learning, miscalibration, benchmark overfitting. Module III — Agent policy: specification gaming, goal misgeneralization, loss of control. Module IV — Interaction process: preference misrepresentation, sycophancy, feedback-loop amplification. Module V — Institutional ecosystem: endogenous evaluation, accountability gaps, strategic ignorance.">
+      </picture>
+      <figcaption>Module I frames the course. As the assurance boundary expands, later modules inherit the concerns of earlier ones.</figcaption>
+    </figure>
     <h2>Overview</h2>
     <p>How do we know if an AI system is actually safe: not just on a benchmark, but under deployment and optimization
       pressure? CS120 explores this question, focusing on both measurement

@@ -29,7 +29,7 @@ window.MathJax = {
   <p class="meta">Class meeting: 2026-09-22</p>
   <article>
 <p><strong>Module 1: Framing Safety and Assurance.</strong></p>
-<p><img alt="Course sequence: Module 2, Model behavior; Module 3, Agent policy; Module 4, Interaction process; Module 5, Institutional ecosystem. No module is highlighted in this overview; the sequence is not a hierarchy." src="images/course-progression-overview.svg" /></p>
+<figure><a href="images/course-progression-overview.svg"><img alt="Expanding the object of assurance: Model to Institution. Module II — Model behavior: shortcut learning, miscalibration, benchmark overfitting. Module III — Agent policy: specification gaming, goal misgeneralization, loss of control. Module IV — Interaction process: preference misrepresentation, sycophancy, feedback-loop amplification. Module V — Institutional ecosystem: endogenous evaluation, accountability gaps, strategic ignorance." src="images/course-progression-overview.svg" /></a><figcaption>Module I frames the course. As the assurance boundary expands from model to institution, later modules inherit earlier concerns.</figcaption></figure>
 <p>This is a course about AI safety. Part of the course is organized by adapting a pedagogical abstraction from Stanford's CS 221, <em>Artificial Intelligence: Principles and Techniques</em>, which organizes AI systems into a <a href="https://stanford-cs221.github.io/spring2026/modules/module.html#include=general%2Fcourse-content.js&amp;slideId=paradigm&amp;level=0">basic paradigm</a> of increasingly expressive representations and their instantiation as artifacts.</p>
 <p>What makes this course distinct is that it asks different questions, and the use of the abstraction shifts accordingly. Machine learning focuses on using large amounts of data to train a model. Types of AI systems can likewise be organized by the expressiveness of their representation. However, the stages of instantiation are mostly fixed: modeling, learning, and inference. If done properly, the resulting model will be able to make usable inferences beyond the training examples, i.e., generalization. This can be formalized with statistics and probability theory.</p>
 <p>The basic shift in the study of AI safety is that successful generalization is <strong>not</strong> taken as the end of the story. Instead, the focus is on what types of <strong>assurance</strong> are required as optimization pressure in increasingly capable systems exploits misspecification, incomplete evaluation, feedback processes, and institutional structure.</p>
@@ -44,13 +44,13 @@ window.MathJax = {
 <p>What must be assured for this module, and what can optimization pressure exploit?</p>
 </blockquote>
 <p>The aim is to break down assurance by unit of analysis, hazards, and potential harms, with case studies based on typical systems.</p>
-<p>The four modules that follow each study one unit of analysis: reactive model behavior and development-time optimization (module 2), sequential decision-making and agency (module 3), adaptive interaction and sociotechnical dynamics (module 4), and evaluation, governance, and institutional assurance (module 5). Later modules inherit rather than replace the hazards introduced in earlier ones.</p>
+<p>The four modules that follow each study one unit of analysis: reactive model behavior and development-time optimization (module 2), sequential decision-making and agency (module 3), adaptive interaction and sociotechnical dynamics (module 4), and evaluation, governance, and institutional assurance (module 5). The table gives examples of failure modes and assurance problems, not an exhaustive or mutually exclusive taxonomy. In Module IV, preference misrepresentation concerns whose preferences are represented and whether substantive disagreement is obscured; aggregating preferences is not itself a failure.</p>
 <table>
 <thead>
 <tr>
 <th style="text-align: right;">Module</th>
 <th>Unit of analysis</th>
-<th>Failure Modes</th>
+<th>Illustrative problems</th>
 <th>Hazards</th>
 <th>Potential Harms</th>
 <th>Typical Systems</th>
@@ -58,33 +58,33 @@ window.MathJax = {
 </thead>
 <tbody>
 <tr>
-<td style="text-align: right;">2</td>
+<td style="text-align: right;">II</td>
 <td>Model behavior</td>
-<td>shortcut learning, adversarial vulnerability, miscalibration, distribution-shift failure</td>
+<td>shortcut learning, miscalibration, benchmark overfitting</td>
 <td>spurious correlations, untested inputs, evaluation blind spots</td>
 <td>wrongful filtering or denial, unequal error burdens, unsafe decisions, degraded reliability</td>
 <td>classifier, content filter</td>
 </tr>
 <tr>
-<td style="text-align: right;">3</td>
+<td style="text-align: right;">III</td>
 <td>Agent policy</td>
-<td>reward hacking, specification gaming, unsafe exploration, instrumental subgoals</td>
+<td>specification gaming, goal misgeneralization, loss of control</td>
 <td>proxy rewards, world-model errors, side-effects, long horizons</td>
 <td>physical or economic damage, resource loss, policy violations, irreversible side-effects</td>
 <td>chess engine, robot planner, tool-using LLM</td>
 </tr>
 <tr>
-<td style="text-align: right;">4</td>
+<td style="text-align: right;">IV</td>
 <td>Interaction process</td>
-<td>sycophancy, manipulation, preference shaping, feedback-loop amplification</td>
+<td>preference misrepresentation, sycophancy, feedback-loop amplification</td>
 <td>human bias, feedback channels, strategic responses, non-stationarity</td>
 <td>distorted decisions, loss of autonomy, entrenched inequities, degraded information environments</td>
 <td>recommender, team coordinator, assistant</td>
 </tr>
 <tr>
-<td style="text-align: right;">5</td>
+<td style="text-align: right;">V</td>
 <td>Institutional ecosystem</td>
-<td>benchmark gaming, endogenous evaluation, regulatory capture, coordination failure</td>
+<td>endogenous evaluation, accountability gaps, strategic ignorance</td>
 <td>metric definitions, evaluator dependence, jurisdiction gaps, opportunities to externalize costs</td>
 <td>systemic externalities, weakened oversight, concentrated power, persistent unsafe deployment</td>
 <td>platform market, regulatory deployment, benchmarking organization</td>
