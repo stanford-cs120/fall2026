@@ -15,6 +15,14 @@ ROOT = Path(__file__).resolve().parents[1]
 NOTES = ROOT / "lectures" / "notes"
 TITLE = "AI Safety: How Would We Know?"
 SUBTITLE = "Optimization, Evidence, and Assurance"
+ABSTRACT = (
+    "How do we know if an AI system is actually safe: not just in principle or a benchmark, but under deployment and optimization pressure? "
+    "This book explores this question from the point of view of assurance: developing and assessing arguments for safety claims under explicit assumptions. "
+    "This often involves composing empirical observations and analysis into valid claims. "
+    "It begins with model behavior as the unit of analysis, then progressively expands that boundary to agent policies, interaction processes, and the institutional ecosystem. "
+    "It examines what types of assurance are required as optimization pressure in increasingly capable systems exploits misspecification, incomplete evaluation, feedback processes, and institutional structure. "
+    "It asks what evidence would support an assurance claim, what makes an evaluation valid, and whether governance structures allow people and forums to demand evidence, challenge decisions, and hold institutions accountable."
+)
 PDF_NAME = "an-introduction-to-ai-safety.pdf"
 SITE_PDF = ROOT / "reader" / PDF_NAME
 # Fix generated metadata to the course year, independent of build date or checkout.
@@ -190,6 +198,24 @@ def build(out):
   \else\usebox{\displaybox}\fi}
 \usepackage[labelformat=empty,font=small,skip=5pt]{caption}
 \makeatletter
+\newcommand{\readertitle}[1]{%
+  \hypersetup{pageanchor=false}%
+  \begin{titlepage}
+    \vspace*{\stretch{1}}
+    {\centering{\LARGE\@title\par}%
+      \vspace{1.25em}{\large\@author\par}%
+      \vspace{0.6em}\@date\par}
+    \vspace{2.75em}
+    {\centering\bfseries Abstract\par}
+    \medskip
+    \begin{center}
+      \begin{minipage}{0.86\linewidth}
+        \noindent #1\par
+      \end{minipage}
+    \end{center}
+    \vspace*{\stretch{2}}
+  \end{titlepage}%
+  \hypersetup{pageanchor=true}}
 \newcommand{\readercontents}{%
   \clearpage\thispagestyle{plain}%
   \phantomsection\pdfbookmark[0]{\contentsname}{reader-contents}%
@@ -218,8 +244,11 @@ def build(out):
 """
         tex = tex.replace(r"\tableofcontents", r"\readercontents", 1)
         tex = tex.replace(r"\begin{document}", preamble + r"\begin{document}", 1)
-        tex = tex.replace(r"\maketitle", r"\hypersetup{pageanchor=false}\maketitle"
-                          r"\hypersetup{pageanchor=true}", 1)
+        # Match the command, not Pandoc's preamble comment about \maketitle.
+        tex, count = re.subn(r"(?m)^\\maketitle[ \t]*$",
+                             lambda _: rf"\readertitle{{{ABSTRACT}}}", tex)
+        if count != 1:
+            raise ValueError("Expected one Pandoc title command")
         (stage / "reader.tex").write_text(tex, encoding="utf-8")
         result = run("latexmk", "-norc", "-pdf", "-halt-on-error", "-interaction=nonstopmode",
                      "reader.tex", cwd=stage)
