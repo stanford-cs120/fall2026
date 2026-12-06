@@ -381,3 +381,19 @@ h3 {
     content: "Date";
   }
 }
+.course-progression {
+  max-width: 940px;
+  margin: 0 auto 1.5rem;
+}
+.course-progression img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.course-progression figcaption {
+  margin-top: .5rem;
+  text-align: center;
+}
+@media (max-width: 740px) {
+  .course-progression img { max-width: 380px; margin: auto; }
+}

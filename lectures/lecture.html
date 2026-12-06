@@ -10,6 +10,7 @@
   <script>
 // Dev cache-busting: force fresh utils.js/lecture.js when served from localhost.
 var bust = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? '?v=' + Date.now() : '';
+document.write('<scr' + 'ipt src="course-progression.js' + bust + '"></scr' + 'ipt>');
 document.write('<scr' + 'ipt src="utils.js' + bust + '"></scr' + 'ipt>');
 </script>
   <script>

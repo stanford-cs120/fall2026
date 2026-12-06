@@ -18,10 +18,9 @@ function small(x) { return text(x).scale(0.8); }
 // One-column module table: number, unit of analysis, one column of cells.
 // Used three times in a row (systems, hazards, harms) so the geometry matches.
 function moduleTable(header, cells) {
-    var units = ['Model behavior', 'Agent policy', 'Interaction process', 'Institutional ecosystem'];
     var rows = [[nil(), nil(), small(bold(header))]];
-    units.forEach(function (u, k) {
-        rows.push([bold(String(k + 2)), bold(u), small(cells[k])]);
+    courseProgressionModules().forEach(function (m, k) {
+        rows.push([bold(m.roman), bold(m.unit), small(cells[k])]);
     });
     return parentCenter(table.apply(null, rows).margin(18, 12).xjustify('l').scale(0.9));
 }
@@ -216,9 +215,11 @@ add(slide('Optimization pressure by unit of analysis',
     pressureLadder(9),
     _));
 prose(
-    'The course\'s recurring schema, introduced once here: what does optimization pressure exploit at each unit of analysis? Model behavior (shortcut learning, miscalibration), agent policy (reward hacking, specification gaming), interaction process (sycophancy, feedback-loop amplification), and the institutional ecosystem (benchmark gaming, endogenous evaluation). The arrow runs from model-level to institution-level.',
+    CourseProgression.describe(),
     _,
-    'The sub-items are failure modes in the vocabulary of the earlier slide: departures from intended behavior that leave hazards. This slide is the failure-mode column of the course note\'s module table, so the module slides that follow do not repeat it.',
+    'Module I frames the sequence. As the assurance boundary expands, later modules inherit earlier concerns. The examples illustrate failure modes and assurance problems; they are neither exhaustive nor mutually exclusive.',
+    _,
+    'In Module IV, preference misrepresentation asks whose preferences count and whether the system obscures substantive disagreement. Aggregating preferences is not itself a failure.',
     _,
 );
 
@@ -244,7 +245,7 @@ add(slide('Four modules and their units of analysis',
 prose(
     'After the framing module, each module studies one unit of analysis: reactive model behavior and development-time optimization (module 2), sequential decision-making and agency (module 3), adaptive interaction and sociotechnical dynamics (module 4), and evaluation, governance, and institutional assurance (module 5).',
     _,
-    'The failure-mode column is on the pressure ladder two slides back, so this slide carries only the units of analysis and their typical systems. The next two slides add the hazard and potential-harm columns from the course note\'s table.',
+    'The illustrative problems appear on the pressure ladder two slides back, so this slide carries only the units of analysis and their typical systems. The next two slides add the hazard and potential-harm columns from the course note\'s table.',
     _,
     'Later modules inherit rather than replace the hazards introduced in earlier ones.',
 );
@@ -340,21 +341,21 @@ add(slide('Course plan',
             'failure, hazard, risk, harm; object of assurance; what counts as an assurance claim',
             'vocabulary and the recurring question; three meetings'),
         planModule('Module 2: model behavior',
-            'shortcut learning, adversarial vulnerability, miscalibration, distribution shift',
+            courseProgressionModules()[0].examples.join(', '),
             'development-time optimization; classifier and content-filter case studies'),
         planModule('Module 3: agent policy',
-            'reward hacking, specification gaming, unsafe exploration, side-effects',
+            courseProgressionModules()[1].examples.join(', '),
             'sequential decisions and agency; planners and tool-using LLMs'),
         planModule('Module 4: interaction process',
-            'sycophancy, manipulation, preference shaping, feedback-loop amplification',
+            courseProgressionModules()[2].examples.join(', '),
             'humans enter the loop; recommenders and assistants'),
         planModule('Module 5: institutional ecosystem',
-            'benchmark gaming, endogenous evaluation, regulatory capture',
+            courseProgressionModules()[3].examples.join(', '),
             'evaluation itself becomes an object of optimization'),
     ).ymargin(10).xjustify('l'),
     _));
 prose(
-    'The arc as a module list. Each module has two sub-lines: the topics it covers (failure modes from the module table) and its place in the arc. Module 1 is three meetings. Per-meeting topics live in the reconstruction plan and on the website.',
+    'The arc as a module list. Each module has two sub-lines: the illustrative problems from the module table and its place in the arc. Module 1 is three meetings. Per-meeting topics live in the reconstruction plan and on the website.',
     _,
 );
 
