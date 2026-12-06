@@ -181,7 +181,8 @@ def build(out):
                   "-V", "documentclass=book", "-V", "classoption=oneside",
                   "-V", "geometry=letterpaper,margin=1in", "-V", "fontsize=11pt",
                   "-M", f"title={TITLE}", "-M", f"subtitle={SUBTITLE}",
-                  "-M", "author=Zachary Robertson", "-M", "date=Autumn 2026",
+                  "-M", "author=Zachary Robertson",
+                  "-M", "date=As taught in Stanford CS 120, Autumn 2026",
                   cwd=stage, input=body)
         # Long display equations retain their content and only shrink when necessary.
         tex = re.sub(r"(?ms)^\\\[\n(.*?)\n\\\]$",
