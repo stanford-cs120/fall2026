@@ -210,7 +210,7 @@ def build(out):
             if caption:
                 caption = run("pandoc", "--from=html", "--to=latex", input=caption).strip()
             return (
-                rf"\def\readerpartgraphic{{figures/course-progression-{PART_DIAGRAMS[module]}.pdf}}" + "\n"
+                rf"\def\readerpartgraphic{{\includegraphics[width=\linewidth]{{figures/course-progression-{PART_DIAGRAMS[module]}.pdf}}}}" + "\n"
                 + rf"\def\readerpartcaption{{{caption}}}" + "\n" + match[0]
             )
 
@@ -244,7 +244,7 @@ def build(out):
 \renewcommand{\@endpart}{%
   \ifx\readerpartgraphic\@empty\else
     \vskip 2.5em
-    {\centering\includegraphics[width=\linewidth]{\readerpartgraphic}\par}%
+    {\centering\readerpartgraphic\par}%
     \ifx\readerpartcaption\@empty\else
       \medskip{\centering\small\readerpartcaption\par}%
     \fi
