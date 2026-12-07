@@ -235,7 +235,7 @@ R_S(\theta)
 \right\}.
 \]</div>
 <p>The main point is that good predictive performance may identify a <em>set</em> of acceptable predictors rather than one particular predictor. For underspecification of a specific pipeline, the primary question is which set of predictors that pipeline can return with the same effective validation performance.</p>
-<p>D’Amour et al. describe this in <em>Underspecification presents challenges for credibility in modern machine learning.</em> A machine-learning pipeline is underspecified when it can return multiple distinct, validation-equivalent predictors even when core components of the pipeline specification, such as the model class and training data, are held fixed. This becomes consequential when those predictors differ in application-relevant behavior. In this course, we are concerned with safety-relevant differences among validation-equivalent predictors.</p>
+<p>D’Amour et al. describe this in <em>Underspecification presents challenges for credibility in modern machine learning</em> [1]. A machine-learning pipeline is underspecified when it can return multiple distinct, validation-equivalent predictors even when core components of the pipeline specification, such as the model class and training data, are held fixed. This becomes consequential when those predictors differ in application-relevant behavior. In this course, we are concerned with safety-relevant differences among validation-equivalent predictors.</p>
 <p><strong>Testing for consequential underspecification.</strong></p>
 <p>D’Amour et al. propose an empirical strategy based on three common forms of stress testing: stratified, shifted, and contrastive evaluation. These evaluations are intended to probe a behavioral requirement that is not guaranteed by aggregate i.i.d. evaluation. </p>
 <p>Test matched-freshness choice; state the claim, expected result, and untested controls.</p>
@@ -248,7 +248,8 @@ R_S(\theta)
 <p><strong>Passive versus researcher degrees of freedom.</strong></p>
 <p>Underspecification becomes consequential when the development pipeline leaves important model behaviors unconstrained by its assurance criterion. Once researchers or optimization procedures begin to adapt or repeatedly select according to this criterion, these degrees of freedom can become directions along which optimization pressure acts.</p>
 <p>The general lesson here is that an evaluation criterion does two jobs. First, it produces evidence about the predictor such as performance, generalization, and potential insights into consequential underspecification. Second, when these evaluations are repeatedly used to make development or deployment choices, this use can create optimization pressure that selects the predictor we get. Those two roles should not be confused. Once evaluation results are used for selection, the selected predictor is no longer independent of that evaluation data; the earlier assurance argument therefore requires fresh held-out data or an additional argument accounting for selection.</p>
-<p>[1] D’Amour, Alexander, et al. "Underspecification presents challenges for credibility in modern machine learning." <em>Journal of Machine Learning Research</em> 23.226 (2022): 1-61.</p>
+<p><strong>References</strong></p>
+<p>[1] D’Amour, Alexander, et al. "<a href="https://www.jmlr.org/papers/v23/20-1335.html">Underspecification presents challenges for credibility in modern machine learning</a>." <em>Journal of Machine Learning Research</em> 23.226 (2022): 1-61.</p>
 </article>
 </main>
 <footer>CS120: Introduction to AI Safety · Stanford University</footer>

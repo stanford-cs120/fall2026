@@ -25,6 +25,7 @@ PDF from a clean checkout, run `python3 reader/build.py` and then:
 
 Pass `--out /path/to/output` to write elsewhere. This export uses the order in
 `lectures/materials.json` and the HTML in `lectures/notes/`. It omits web
-navigation and repeated module lead-ins, and does not change the online notes.
+navigation and repeated module lead-ins. Chapters with references start them
+on a separate page; chapters without references get no empty section.
 The original course illustrations are embedded with their source credits.
 See [release checks](RELEASE.md) before sharing publicly.
