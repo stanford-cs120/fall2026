@@ -59,7 +59,9 @@ if (typeof module !== 'undefined' && typeof require !== 'undefined' && require.m
   const notes = path.join(__dirname, 'notes/images'), home = path.join(__dirname, '../images');
   const overview = path.join(notes, 'course-progression-overview.svg');
   fs.writeFileSync(overview, CourseProgression.svg());
-  fs.writeFileSync(path.join(notes, 'course-progression-m2.svg'), CourseProgression.svg(2));
+  for (const {number} of CourseProgression.modules) {
+    fs.writeFileSync(path.join(notes, 'course-progression-m' + number + '.svg'), CourseProgression.svg(number));
+  }
   fs.writeFileSync(path.join(home, 'course_modules-narrow.svg'), CourseProgression.svg(null, true));
   require('node:child_process').execFileSync('inkscape', [overview, '--export-width=1880',
     '--export-background=white', '--export-background-opacity=1', '--export-filename=' + path.join(home, 'course_modules.png')]);
