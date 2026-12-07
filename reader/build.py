@@ -166,6 +166,12 @@ def assemble(stage):
         article = re.sub(r"<img\b[^>]*>", image, article)
         article = re.sub(r'\bhref="(m[1-5]_t[0-9]+)\.html"', r'href="#\1"', article)
         article = re.sub(r"<table>.*?</table>", wrap_columns, article, flags=re.S)
+        # Keep chapter references out of the contents and on a fresh print page.
+        article = re.sub(
+            r"<p><strong>References\.?</strong></p>",
+            f'<h3 class="unnumbered unlisted" id="references-{note_id}">References</h3>',
+            article,
+        )
         chapters.append(article)
     return chapters
 
@@ -184,6 +190,13 @@ def build(out):
                   "-M", "author=Zachary Robertson",
                   "-M", "date=As taught in Stanford CS 120, Autumn 2026",
                   cwd=stage, input=body)
+        tex, count = re.subn(
+            r"(?m)^\\section\*\{References\}\\label\{references-m[1-5]_t[0-9]+\}$",
+            lambda m: "\\clearpage\n" + m[0],
+            tex,
+        )
+        if count != body.count('id="references-'):
+            raise ValueError("Expected a page break before every References heading")
         # Long display equations retain their content and only shrink when necessary.
         tex = re.sub(r"(?ms)^\\\[\n(.*?)\n\\\]$",
                      lambda m: "\\[\n\\fitdisplay{" + m[1] + "}\n\\]", tex)
