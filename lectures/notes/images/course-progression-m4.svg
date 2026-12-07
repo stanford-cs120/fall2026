@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="242" viewBox="0 0 940 242" role="img" aria-label="Expanding the object of assurance: Model to Institution. Module II — Model behavior: shortcut learning, miscalibration, benchmark overfitting. Module III — Agent policy: specification gaming, goal misgeneralization, loss of control. Module IV — Interaction process (highlighted): preference misrepresentation, sycophancy, feedback-loop amplification. Module V — Institutional ecosystem: endogenous evaluation, accountability gaps, strategic ignorance.">
+<g role="img" aria-label="Expanding the object of assurance: Model to Institution. Module II — Model behavior: shortcut learning, miscalibration, benchmark overfitting. Module III — Agent policy: specification gaming, goal misgeneralization, loss of control. Module IV — Interaction process (highlighted): preference misrepresentation, sycophancy, feedback-loop amplification. Module V — Institutional ecosystem: endogenous evaluation, accountability gaps, strategic ignorance." font-family="Liberation Sans, Arial, sans-serif" fill="#222">
+<title>Expanding the object of assurance — Module IV — Interaction process</title>
+<desc>Expanding the object of assurance: Model to Institution. Module II — Model behavior: shortcut learning, miscalibration, benchmark overfitting. Module III — Agent policy: specification gaming, goal misgeneralization, loss of control. Module IV — Interaction process (highlighted): preference misrepresentation, sycophancy, feedback-loop amplification. Module V — Institutional ecosystem: endogenous evaluation, accountability gaps, strategic ignorance.</desc>
+<g transform="translate(0 0)" text-anchor="middle">
+<text x="117.5" y="28" font-size="18" >Module II</text>
+<text x="117.5" y="60" font-size="25" fill="#b21818" font-weight="bold">Model</text>
+<text x="117.5" y="86" font-size="25" fill="#b21818" font-weight="bold">behavior</text>
+<text x="117.5" y="118" font-size="16.5" >shortcut learning</text>
+<text x="117.5" y="144" font-size="16.5" >miscalibration</text>
+<text x="117.5" y="170" font-size="16.5" >benchmark overfitting</text>
+</g>
+<g transform="translate(235 0)" text-anchor="middle">
+<text x="117.5" y="28" font-size="18" >Module III</text>
+<text x="117.5" y="60" font-size="25" fill="#13692d" font-weight="bold">Agent</text>
+<text x="117.5" y="86" font-size="25" fill="#13692d" font-weight="bold">policy</text>
+<text x="117.5" y="118" font-size="16.5" >specification gaming</text>
+<text x="117.5" y="144" font-size="16.5" >goal misgeneralization</text>
+<text x="117.5" y="170" font-size="16.5" >loss of control</text>
+</g>
+<g transform="translate(470 0)" text-anchor="middle">
+<rect x="2" y="2" width="231" height="187" fill="none" stroke="#222" stroke-width="3"/>
+<text x="117.5" y="28" font-size="18" >Module IV</text>
+<text x="117.5" y="60" font-size="25" fill="#1847aa" font-weight="bold">Interaction</text>
+<text x="117.5" y="86" font-size="25" fill="#1847aa" font-weight="bold">process</text>
+<text x="117.5" y="118" font-size="16.5" >preference misrepresentation</text>
+<text x="117.5" y="144" font-size="16.5" >sycophancy</text>
+<text x="117.5" y="170" font-size="16.5" >feedback-loop amplification</text>
+</g>
+<g transform="translate(705 0)" text-anchor="middle">
+<text x="117.5" y="28" font-size="18" >Module V</text>
+<text x="117.5" y="60" font-size="25" fill="#792787" font-weight="bold">Institutional</text>
+<text x="117.5" y="86" font-size="25" fill="#792787" font-weight="bold">ecosystem</text>
+<text x="117.5" y="118" font-size="16.5" >endogenous evaluation</text>
+<text x="117.5" y="144" font-size="16.5" >accountability gaps</text>
+<text x="117.5" y="170" font-size="16.5" >strategic ignorance</text>
+</g>
+<path d="M9 206H921" stroke="#252525" stroke-width="2.5"/>
+<path d="M919 201l12 5 -12 5z" fill="#252525"/>
+<text x="9" y="229" font-size="16" >Model</text>
+<text x="931" y="229" font-size="16" text-anchor="end">Institution</text>
+<text x="470" y="229" font-size="18" text-anchor="middle" font-weight="bold">Expanding the object of assurance</text>
+</g>
+</svg>

@@ -36,12 +36,11 @@ PARTS = {
     4: "Interaction Process",
     5: "Institutional Ecosystem",
 }
-# Embed the 17 images currently in the course notes, retaining source credits.
+PART_DIAGRAMS = {1: "overview", **{n: f"m{n}" for n in range(2, 6)}}
+# Embed the images in the course notes, retaining source credits.
 # Add future images deliberately; see RELEASE.md for the public release check.
 EMBED = {
     "boat-race-1.png",
-    "course-progression-m2.svg",
-    "course-progression-overview.svg",
     "food-ordering-control.svg",
     "gender_shade_table.png",
     "moderation-control.svg",
@@ -117,6 +116,7 @@ def assemble(stage):
     figures = stage / "figures"
     figures.mkdir()
     chapters = []
+    part_captions = {}
     prior = None
     for note_id in ids:
         match = re.fullmatch(r"m([1-5])_t([0-9]+)", note_id)
@@ -131,7 +131,19 @@ def assemble(stage):
                          "", article, count=1)
         if prior != module:
             chapters.append(f'<h1 id="module-{module}">{PARTS[module]}</h1>')
+            stem = f"course-progression-{PART_DIAGRAMS[module]}"
+            convert_svg(NOTES / "images" / f"{stem}.svg", figures / f"{stem}.pdf")
             prior = module
+        # The progression already appears on the part opener in print.
+        def move_progression(match):
+            caption = re.search(r"<figcaption>(.*?)</figcaption>", match[0], re.S)
+            if caption:
+                part_captions[module] = caption[1]
+            return ""
+
+        article = re.sub(
+            r'<figure>(?:(?!</figure>).)*<img\b[^>]*src="images/course-progression-(?:overview|m[2-5])\.svg"[^>]*>(?:(?!</figure>).)*</figure>',
+            move_progression, article, flags=re.S)
         chapters.append(f'<h2 id="{note_id}">{chapter}. {title}</h2>')
 
         def image(match):
@@ -173,13 +185,14 @@ def assemble(stage):
             article,
         )
         chapters.append(article)
-    return chapters
+    return chapters, part_captions
 
 
 def build(out):
     with tempfile.TemporaryDirectory(prefix="ai-safety-reader-") as tmp:
         stage = Path(tmp)
-        body = "\n".join(assemble(stage))
+        chapters, part_captions = assemble(stage)
+        body = "\n".join(chapters)
         # Preserve the site's LaTeX math delimiters (Pandoc's HTML default drops them).
         # H1/H2 become part/chapter via the book class and part-level output.
         tex = run("pandoc", "--from=html+tex_math_single_backslash", "--to=latex",
@@ -190,6 +203,20 @@ def build(out):
                   "-M", "author=Zachary Robertson",
                   "-M", "date=As taught in Stanford CS 120, Autumn 2026",
                   cwd=stage, input=body)
+        # Set the artwork before the standard book-class part command ends its page.
+        def part_artwork(match):
+            module = int(match[1])
+            caption = part_captions.get(module, "")
+            if caption:
+                caption = run("pandoc", "--from=html", "--to=latex", input=caption).strip()
+            return (
+                rf"\def\readerpartgraphic{{figures/course-progression-{PART_DIAGRAMS[module]}.pdf}}" + "\n"
+                + rf"\def\readerpartcaption{{{caption}}}" + "\n" + match[0]
+            )
+
+        tex, count = re.subn(r"(?m)^\\part\{[^\n]+\}\\label\{module-([1-5])\}$", part_artwork, tex)
+        if count != len(PARTS):
+            raise ValueError("Expected artwork on every part opener")
         tex, count = re.subn(
             r"(?m)^\\section\*\{References\}\\label\{references-m[1-5]_t[0-9]+\}$",
             lambda m: "\\clearpage\n" + m[0],
@@ -212,6 +239,18 @@ def build(out):
   \else\usebox{\displaybox}\fi}
 \usepackage[labelformat=empty,font=small,skip=5pt]{caption}
 \makeatletter
+\newcommand{\readerpartgraphic}{}
+\let\readeroriginalendpart\@endpart
+\renewcommand{\@endpart}{%
+  \ifx\readerpartgraphic\@empty\else
+    \vskip 2.5em
+    {\centering\includegraphics[width=\linewidth]{\readerpartgraphic}\par}%
+    \ifx\readerpartcaption\@empty\else
+      \medskip{\centering\small\readerpartcaption\par}%
+    \fi
+    \global\let\readerpartgraphic\@empty
+  \fi
+  \readeroriginalendpart}
 \newcommand{\readertitle}[1]{%
   \hypersetup{pageanchor=false}%
   \begin{titlepage}
