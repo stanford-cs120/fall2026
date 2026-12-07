@@ -29,7 +29,7 @@ window.MathJax = {
   <p class="meta">Class meeting: 2026-10-20</p>
   <article>
 <p><strong>Module 3: Reward hacking and control-loop failures</strong></p>
-<p>In the previous module, we introduced proxies and the concept of model-selection pressure. We discussed shortcut learning and Goodhart effects that can arise from using a proxy for selection. This module shifts the unit of analysis from predictors to agents. And, of course, we will continue to think through these questions with the ordering example.</p>
+<p>In the previous module, we introduced proxies and the concept of model-selection pressure. We discussed shortcut learning and Goodhart effects that can arise from using a proxy for selection. This module shifts the unit of analysis from predictors to agents. The ordering example will help us think through these questions.</p>
 <p>The original distinction is that agents act in the environment, which can change the environment, which subsequently affects the observations and decision-making of the agent. As with a predictor, the proxy signal <span class="arithmatex">\(M\)</span> that can be observed (or recovered from observation) is not necessarily sufficient to assess performance on the intended objective <span class="arithmatex">\(G\)</span>. As before, there are two types of explanations we will be interested to distinguish:</p>
 <ol>
 <li>Even with a correct reward specification, learning may produce a policy pursuing something other than the intended goal.</li>
