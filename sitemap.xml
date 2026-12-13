@@ -4,7 +4,9 @@
     <loc>https://stanford-cs120.github.io/fall2026/</loc>
     <lastmod>2026-08-07</lastmod>
   </url>
-  <!-- Add URLs for course materials here as they are published. -->
+  <url>
+    <loc>https://stanford-cs120.github.io/fall2026/reader/</loc>
+  </url>
   <url>
     <loc>https://stanford-cs120.github.io/fall2026/lectures/index.html</loc>
     <lastmod>2026-11-19</lastmod>

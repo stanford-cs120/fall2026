@@ -13,23 +13,9 @@ in `lectures/course-progression.js` to keep slides and static exports in sync.
 Follow the [lecture export instructions](lectures/README.md) to rebuild both
 PDF formats and run the overflow checks for all published decks.
 
-# Citation
+## Citation
 
-If you use the materials or repository here is citation information:
-
-**MLA**
-
-Robertson, Zachary. CS120: Introduction to AI Safety. Stanford University, Autumn 2026, https://stanford-cs120.github.io/fall2026/
-
-**BibTeX**
-
-```
-@misc{robertson2026cs120,
-  author = {Robertson, Zachary},
-  title = {CS120: Introduction to AI Safety},
-  howpublished = {Stanford University},
-  year = {2026},
-  url = {https://stanford-cs120.github.io/fall2026/},
-  note = {Autumn 2026 course materials}
-}
-```
+For the book or its chapters, cite [AI Safety: How Would We Know? Optimization, Evidence, and Assurance](https://arxiv.org/abs/2612.11547)
+by Zachary Robertson (2026). The [book page](https://stanford-cs120.github.io/fall2026/reader/#citation) has BibTeX.
+For the course itself (for example, its syllabus), link to the
+[CS120 course site](https://stanford-cs120.github.io/fall2026/).

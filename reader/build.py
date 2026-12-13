@@ -200,6 +200,7 @@ def build(out):
                   "-V", "documentclass=book", "-V", "classoption=oneside",
                   "-V", "geometry=letterpaper,margin=1in", "-V", "fontsize=11pt",
                   "-M", f"title={TITLE}", "-M", f"subtitle={SUBTITLE}",
+                  "-M", f"title-meta={TITLE} {SUBTITLE}",
                   "-M", "author=Zachary Robertson",
                   "-M", "date=As taught in Stanford CS 120, Autumn 2026",
                   cwd=stage, input=body)
