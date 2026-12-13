@@ -2,6 +2,9 @@
 
 *Optimization, Evidence, and Assurance*
 
+Zachary Robertson (2026). See the [arXiv record](https://arxiv.org/abs/2612.11547) and
+[book page with citation and chapters](https://stanford-cs120.github.io/fall2026/reader/).
+
 From the course repository root:
 
     python3 reader/build.py --site
